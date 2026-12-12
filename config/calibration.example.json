@@ -1,0 +1,41 @@
+{
+  "printer": "Bambu Lab X2D 0.4 nozzle",
+  "notes": "Measured/calibrated FDM tolerances for your Bambu Lab X2D. Update after printing a 5-min calibration coupon for new materials.",
+  "materials": {
+    "Bambu PLA Basic": {
+      "xy_planar_press_mm": 0.12,
+      "xy_planar_snug_mm": 0.20,
+      "xy_planar_sliding_mm": 0.30,
+      "vertical_bore_shrink_mm": 0.18,
+      "horizontal_hole_droop_mm": 0.25,
+      "print_in_place_clearance_mm": 0.40,
+      "elephants_foot_chamfer_mm": 0.40,
+      "min_wall_mm": 0.85,
+      "toddler_wall_mm": 3.0
+    },
+    "Bambu PLA Matte": {
+      "xy_planar_press_mm": 0.15,
+      "xy_planar_snug_mm": 0.22,
+      "xy_planar_sliding_mm": 0.35,
+      "vertical_bore_shrink_mm": 0.22,
+      "horizontal_hole_droop_mm": 0.28,
+      "print_in_place_clearance_mm": 0.45,
+      "elephants_foot_chamfer_mm": 0.45,
+      "min_wall_mm": 0.85,
+      "toddler_wall_mm": 3.0,
+      "notes": "Slightly rougher surface & higher friction than PLA Basic; add +0.02-0.05 mm on sliding fits."
+    },
+    "PETG": {
+      "xy_planar_press_mm": 0.15,
+      "xy_planar_snug_mm": 0.25,
+      "xy_planar_sliding_mm": 0.35,
+      "vertical_bore_shrink_mm": 0.20,
+      "horizontal_hole_droop_mm": 0.30,
+      "print_in_place_clearance_mm": 0.45,
+      "elephants_foot_chamfer_mm": 0.40,
+      "min_wall_mm": 1.2,
+      "toddler_wall_mm": 3.0,
+      "notes": "Preferred over PLA for warm electronics/LiPo enclosures (>50C) or flexible snap-fit arms."
+    }
+  }
+}

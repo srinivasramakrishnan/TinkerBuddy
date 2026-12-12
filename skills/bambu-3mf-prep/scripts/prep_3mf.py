@@ -393,6 +393,7 @@ def patch_3mf_project_settings(
                             cfg[keep_key] = source_cfg[keep_key]
                     if support_mode == "on":
                         cfg["enable_support"] = "1"
+                        cfg["support_on_build_plate_only"] = "1"
                     elif support_mode == "critical":
                         cfg["enable_support"] = "1"
                         cfg["support_type"] = "tree(auto)"

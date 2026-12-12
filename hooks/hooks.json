@@ -1,0 +1,34 @@
+{
+  "figurine-quality-eval": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/eval_figurine_quality.py",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/eval_figurine_quality.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "print-learnings-loop": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/print_learnings_hook.py",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/print_learnings_hook.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

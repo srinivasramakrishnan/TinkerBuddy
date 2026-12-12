@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+config/filament_inventory.json
+config/calibration.json
+config/print_learnings.md
