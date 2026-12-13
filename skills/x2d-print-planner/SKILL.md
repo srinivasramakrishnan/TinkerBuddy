@@ -48,10 +48,11 @@ When assembling/updating the `.3mf`:
 4. **Supports & Quality (Learnings L-003, L-005, L-009, L-012, L-013)**:
    - Static models needing supports → `enable_support=1`, `support_type=tree(auto)`, **`support_on_build_plate_only=1`** (never supports inside mouths/cavities!).
    - Articulated / print-in-place models → NEVER global auto-supports (use `critical` or paint-on supports only).
-   - Detailed figurines → confirm `0.08mm` / `0.12mm High Quality @BBL X2D` or `adaptive_layer_height=1` + `seam_position=back` + Arachne.
+   - Detailed figurines → confirm `0.08mm` / `0.12mm High Quality @BBL X2D` (or `0.16mm` / `0.20mm High Quality @BBL X2D` + Bambu Studio's per-object Variable Layer Height UI) + `seam_position=back` + Arachne. **NEVER** write `adaptive_layer_height` into `Metadata/project_settings.config` (invalid global key — causes Bambu Studio to reject config and load geometry only; Learning L-025).
    - Dry-erase / smooth flat tracing boards → offer `0.12mm` + **Ironing on all top surfaces**.
-5. **Valid Presets & Clean Metadata**:
+5. **Valid Presets & Bambu Studio 2.9 Native Schema (Learning L-025)**:
    - Valid `@BBL X2D` presets only (never `"Optimal"`).
+   - When scaling filament count `old_n -> N` in a Bambu Studio 2.9 `project_settings.config`, scale **ALL strided per-filament arrays** (`len == old_n * stride` for `stride in (1, 4, 6, 8)`), rebuild `filament_self_index` (`[1..N]` repeated 6×), set `different_settings_to_system` & `inherits_group` to `N + 2`, and **re-serialize the final `.3mf` via `BambuStudio --export-3mf`** so Bambu Studio GUI opens it with zero `vector` or `invalid config` errors.
    - Sanitize all object/part names to ASCII (Learning L-006).
 
 ## Step 3: Run Headless Bambu Studio CLI Feasibility Audit

@@ -91,24 +91,28 @@ def evaluate_3mf(path: str) -> list[str]:
     except Exception:
         pass
 
-    preset = str(cfg.get("print_settings_id", ""))
-    layer_height = cfg.get("layer_height")
-    adaptive = str(cfg.get("adaptive_layer_height", "0"))
-    coarse_preset = any(tag in preset for tag in ("0.16mm", "0.20mm", "0.24mm", "0.28mm"))
-    if coarse_preset and adaptive != "1":
+    # Reject invalid global adaptive_layer_height key (L-025: causes Bambu Studio "invalid config")
+    if "adaptive_layer_height" in cfg:
         issues.append(
-            f"Preset '{preset}' without adaptive_layer_height=1 may show layer lines on facial curves "
-            "(consider 0.08mm Extra Fine, 0.12mm Fine, or adaptive_layer_height=1)."
+            "Invalid global key 'adaptive_layer_height' in project_settings.config "
+            "(Bambu Studio 2.9 rejects this and falls back to geometry-only — remove it and use an official @BBL X2D preset or per-object Variable Layer Height UI)."
         )
-    elif layer_height is not None:
-        try:
-            lh = float(layer_height[0] if isinstance(layer_height, list) else layer_height)
-            if lh >= 0.16 and adaptive != "1":
-                issues.append(
-                    f"layer_height={lh}mm without adaptive_layer_height=1 may show stair-stepping on faces."
-                )
-        except (ValueError, TypeError, IndexError):
-            pass
+
+    # Check Bambu Studio 2.9 strided per-filament array consistency (L-025: prevents C++ std::vector crash)
+    n_fils = len(cfg.get("filament_colour", [])) if isinstance(cfg.get("filament_colour"), list) else 0
+    if n_fils > 0:
+        fev = cfg.get("filament_extruder_variant")
+        if isinstance(fev, list) and len(fev) not in (0, n_fils * 6):
+            issues.append(
+                f"Strided per-filament array 'filament_extruder_variant' has len={len(fev)} for {n_fils} filaments "
+                f"(expected {n_fils * 6}) — will trigger C++ 'vector' crash in Bambu Studio 2.9!"
+            )
+        fsi = cfg.get("filament_self_index")
+        if isinstance(fsi, list) and len(fsi) not in (0, n_fils * 6):
+            issues.append(
+                f"Strided per-filament array 'filament_self_index' has len={len(fsi)} for {n_fils} filaments "
+                f"(expected {n_fils * 6}) — will trigger C++ 'vector' crash in Bambu Studio 2.9!"
+            )
 
     return issues
 

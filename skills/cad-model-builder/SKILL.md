@@ -26,8 +26,8 @@ Turn a `DESIGN_SPEC.md` (or direct user request) into **watertight, dimensionall
 
 | Project Type | Primary Tool | Pattern |
 |---|---|---|
-| **Parametric / Functional / Mechanical / Enclosures / Trays / Threaded Boxes / Modular Tiles** | **OpenSCAD** (`/opt/homebrew/bin/openscad`) | Single parametric `.scad` with named constants at top + `-D part="<name>"` multi-part export + `"preview"` assembly mode (e.g., `output/<project>/<project>_enclosure.scad`). |
-| **Stylized Multi-Part Toys / Curved Hybrids / Cut-and-Pin Assemblies / Studio Renders** | **Blender Python** (`Blender --background --python build.py`) | Clean procedural `bmesh` / modifier script exporting per-part STLs + color-blocked 3MF + assembled studio preview PNGs (e.g., `output/<project>/build_<project>.py`). |
+| **Parametric / Functional / Mechanical / Enclosures / Trays / Threaded Boxes / Modular Tiles** | **OpenSCAD** (`/opt/homebrew/bin/openscad`) | Single parametric `.scad` with named constants at top + `-D part="<name>"` multi-part export + `"preview"` assembly mode (see `output/mbox/mbox_enclosure.scad`). |
+| **Stylized Multi-Part Toys / Curved Hybrids / Cut-and-Pin Assemblies / Studio Renders** | **Blender Python** (`Blender --background --python build.py`) | Clean procedural `bmesh` / modifier script exporting per-part STLs + color-blocked 3MF + assembled studio preview PNGs (see `output/train-for-makenna/build_train_caddy.py`). |
 | **Organic Figurines / Pets / Busts (from Meshy or Image-to-3D)** | **Python + Blender Cleanup** | Watertight check, exact height scaling (`--height`), flat base trim (`0.6–0.8 mm`), and **crease-locked multi-color painting** strictly following `.agents/rules/mesh_painting_qa.md`. |
 
 ## 2. FDM Design-for-Manufacturability Rules (Bambu Lab X2D, 0.4 mm Nozzle, PLA)
@@ -42,6 +42,9 @@ Turn a `DESIGN_SPEC.md` (or direct user request) into **watertight, dimensionall
     - **Horizontal holes `> 6 mm`**: droop at the crown (`~0.25 mm`) — use a teardrop/flat-top profile.
     - **Snap-fit arms & shear-loaded pins**: **ALWAYS orient snap-arms to flex in the XY plane** (never across weak Z layer lines!). Never press a rigid 4 mm PLA plate past detents inside a thin `1.6 mm` vertical rim — it will crack along Z layers.
     - **Approximate consumer items** (crayons, TP cores, markers): `0.80–1.00 mm` + caliper verify (Learning L-002).
+- **Blender 5.x Procedural Booleans & Print-in-Place Flexi Hinges (Learning L-026)**:
+  - Use `mod.solver = "MANIFOLD"` with slight non-coplanar overlaps (`0.04–0.05 mm`) and inset clipped pins (`0.96×`) before unioning to guarantee `0` boundary / `0` non-manifold edges.
+  - Verified Bambu PLA Basic horizontal-pin clevis hinge (`0.4 mm` nozzle): **`0.42 mm` radial/side clearance**, **`0.44 mm` axial clearance**, **`45°` teardrop-top horizontal bore**, **`2.80 mm` 12-gon horizontal bridge pin** (`<= 4.1 mm` span), plus an explicit outer waist relief cutout on curved bodies so wide links never clip the body rim (always verify with `BVHTree clearance-check` and a 10-min test coupon).
 - **Elephant's Foot & Overhangs**:
   - Chamfer bottom mating edges **`0.3–0.5 mm`** (`45°`) so first-layer squish never breaks fits.
   - Use **`45°` chamfers** instead of fillets on downward-facing overhangs so parts print **100% support-free**.
