@@ -42,3 +42,9 @@ Built around local free tools (**OpenSCAD**, **Blender**, **Bambu Studio CLI**, 
    cp config/print_learnings.example.md config/print_learnings.md
    ```
 3. Make sure **OpenSCAD**, **Blender**, and **Bambu Studio** are installed locally (macOS paths are pre-configured; adjust binary constants at the top of the scripts for Linux/Windows).
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
